@@ -7,6 +7,12 @@
             <mat-card-title>Dad Joke</mat-card-title>
         </mat-card-header>
         <mat-card-content>
+            <!-- Without observable or signal -->
+            <!-- <p class="text-wrap">{{dadJoke}}</p> -->
+            <!-- With observable  -->
+            <p class="text-wrap">{{(dadJoke$ | async)?.joke}}</p>
+
+             <!-- With signal -->
             <p class="text-wrap">{{dadJokeSignal()}}</p>
         </mat-card-content>
         <mat-card-actions>
