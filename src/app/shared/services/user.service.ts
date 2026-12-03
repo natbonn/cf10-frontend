@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { ICredentials, ILoggedInUser } from '../interfaces/user.interface';
 import { environment } from '../../../environments/environment.development';
 import { jwtDecode } from 'jwt-decode';
+import {Router} from '@angular/router'
 
 const API_URL_AUTH = `${environment.apiUrl}/api/auth`
 
@@ -12,20 +13,24 @@ const API_URL_AUTH = `${environment.apiUrl}/api/auth`
 // @Service()
 export class UserService {
     http: HttpClient = inject(HttpClient);
+    router = inject(Router);
 
     user = signal<ILoggedInUser | null>(null)
 
     constructor() {
-    console.log("User Refresh Service");
-    const access_token = localStorage.getItem('access_token')
-    if (access_token) {
-        const decodedTokenSubject = jwtDecode(access_token) as unknown as ILoggedInUser;
-        this.user.set({
-        username: decodedTokenSubject.username,
-        email: decodedTokenSubject.email,
-        roles: decodedTokenSubject.roles
-        });
-    }
+        console.log("User Refresh Service");
+        const access_token = localStorage.getItem('access_token')
+        if (access_token) {
+            const decodedTokenSubject = jwtDecode(access_token) as unknown as ILoggedInUser;
+            this.user.set({
+            username: decodedTokenSubject.username,
+            email: decodedTokenSubject.email,
+            roles: decodedTokenSubject.roles
+            });
+
+            this.router.navigate(['welcome']);
+        }
+
     }
 
     loginUser(credentials: ICredentials) {
@@ -35,9 +40,26 @@ export class UserService {
         )
     }
 
+    checkUserLogin(token: string) {
+        const access_token = token;
+        localStorage.setItem('access_token', access_token)
+
+        const decodedTokenSubject = jwtDecode(access_token) as unknown as ILoggedInUser;
+
+        this.user.set({
+            username: decodedTokenSubject.username,
+            email: decodedTokenSubject.email,
+            roles: decodedTokenSubject.roles
+        });
+
+        // console.log(decodedTokenSubject);
+        this.router.navigate(['welcome']);
+    }
+
     logoutUser() {
         this.user.set(null);
         localStorage.removeItem("access_token");
+        this.router.navigate(['user-login-example']);
     }
 
 }
