@@ -10,6 +10,10 @@ import { Step10TemplateDrivenForms } from './components/step10-template-driven-f
 import { Step11ReactiveForms } from './components/step11-reactive-forms/step11-reactive-forms';
 import { Step12HttpClientService } from './components/step12-http-client-service/step12-http-client-service';
 import { Step13UserLogin } from './components/step13-user-login/step13-user-login';
+import { RestrictedContentExample } from './components/restricted-content-example/restricted-content-example';
+
+// Guards
+import { authGuardGuard } from './shared/guards/auth.guard-guard';
 
 export const routes: Routes = [
     { path: 'person-table-example', component: Step2PersonTable },
@@ -22,6 +26,11 @@ export const routes: Routes = [
     { path: 'reactive-form-example', component: Step11ReactiveForms},
     { path: 'http-client-service-example', component: Step12HttpClientService},
     { path: 'user-login-example', component: Step13UserLogin},
+    { 
+        path: 'restricted-content-example', 
+        component: RestrictedContentExample,
+        canActivate:[authGuardGuard]
+    },
     { path: 'welcome', component: Step6WelcomeRouting },
     { path: '', redirectTo: '/welcome', pathMatch: 'full' }
 

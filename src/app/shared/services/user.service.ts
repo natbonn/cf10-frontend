@@ -53,6 +53,7 @@ export class UserService {
         });
 
         // console.log(decodedTokenSubject);
+        // Κάθε refresh μας πάει στη σελίδα welcome - αναλόγως τι θέλουμε στην εφαρμογή μας
         this.router.navigate(['welcome']);
     }
 
@@ -60,6 +61,23 @@ export class UserService {
         this.user.set(null);
         localStorage.removeItem("access_token");
         this.router.navigate(['user-login-example']);
+    }
+
+    isTokenExpired() {
+        const token = localStorage.getItem("access_token");
+
+        if (!token) return true;
+
+        try {
+            const decoded: any = jwtDecode(token);
+            console.log(decoded);
+            const exp = decoded.exp;
+            const now = Math.floor(Date.now()/1000)
+            return exp < now
+        } catch (e) {
+            return true;
+        }
+
     }
 
 }
