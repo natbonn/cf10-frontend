@@ -18,7 +18,7 @@ export class Step12HttpClientService {
   chuckNorrisJoke?: string;
 
   dadJoke$!: Observable<DadJoke>
-  dadJokeSignal = this.jokeService.dadJok;
+  dadJokeSignal = this.jokeService.dadJoke;
 
   refreshDadJoke() {
     // this.jokeService.getDadJoke().subscribe({
@@ -49,6 +49,7 @@ export class Step12HttpClientService {
   }
 
 
+  // withouth async - 1st excluded
   refreshChuckNorrisJoke() {
     this.jokeService.getChuckNorrisJoke()
       .subscribe((data) => {

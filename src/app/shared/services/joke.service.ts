@@ -10,7 +10,7 @@ export class JokeService {
     http: HttpClient = inject(HttpClient);
 
     // With signal
-    dadJok = signal<string | undefined>('')
+    dadJoke = signal<string | undefined>('')
 
     getDadJoke() {
         return this.http.get<DadJoke>(DAD_JOKE, {
