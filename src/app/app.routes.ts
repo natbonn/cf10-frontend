@@ -16,6 +16,7 @@ import { RestrictedContentExample } from './components/restricted-content-exampl
 import { authGuardGuard } from './shared/guards/auth.guard-guard';
 import { Step14GoogleLogin } from './components/step14-google-login/step14-google-login';
 import { Step15CreateUser } from './components/step15-create-user/step15-create-user';
+import { hasAdminRoleGuard } from './shared/guards/has-admin-role-guard';
 
 export const routes: Routes = [
     { path: 'person-table-example', component: Step2PersonTable },
@@ -34,7 +35,11 @@ export const routes: Routes = [
         canActivate:[authGuardGuard]
     },
     { path: "google-user-login", component: Step14GoogleLogin},
-    { path: 'create-user-example', component: Step15CreateUser},
+    { 
+        path: 'create-user-example', 
+        component: Step15CreateUser,
+        canActivate: [authGuardGuard, hasAdminRoleGuard]
+    },
     { path: 'welcome', component: Step6WelcomeRouting },
     { path: '', redirectTo: '/welcome', pathMatch: 'full' }
 
