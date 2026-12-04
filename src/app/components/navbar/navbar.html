@@ -3,9 +3,9 @@
         CF - Angular Introduction
     </a>
 
-    @if(user()) {
+    @if(user() || googleUser()) {
         <span class="me-3 d-flex gap-2 text-light">
-            Welcome, {{user()?.username}}
+            Welcome, {{user()?.username}} {{googleUser()?.name}}
             <mat-icon role="button" (click)="logout()">Logout</mat-icon>
         </span>
     } @else {
