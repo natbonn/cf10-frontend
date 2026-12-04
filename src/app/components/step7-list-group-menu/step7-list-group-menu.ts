@@ -21,6 +21,7 @@ export class Step7ListGroupMenu {
     { text: "Step12 Http Client", routerLink: "http-client-service-example"},
     { text: "Step13 User Login", routerLink: "user-login-example"},
     { text: "Restricted Content", routerLink: "restricted-content-example"},
-    { text: "Step14 Google Login", routerLink: "google-user-login"}
+    { text: "Step14 Google Login", routerLink: "google-user-login"},
+    { text: "Step15 Create User", routerLink: "create-user-example"}
   ]
 }

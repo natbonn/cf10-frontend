@@ -15,3 +15,18 @@ export interface ILoggedInUser {
     email: string;
     roles: IRole[];
 }
+
+export interface IUser {
+    username: string;
+    password: string;
+    firstname?: string;
+    lastname?: string;
+    address?: {
+        area?: string;
+        street?: string
+    };
+    phone?: [{
+        type?: string;
+        number?: string;
+    }]
+}
