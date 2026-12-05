@@ -2,6 +2,16 @@
     <h4>Create Example</h4>
     <h5>Insert User</h5>
 
+    @if(registrationStatus.success) {
+        <div class="alert alert-success mt-2 w-50">
+            <strong>Success:</strong> {{registrationStatus.message}}
+        </div>
+    } @else {
+        <div class="alert alert-danger mt-2 w-50">
+            <strong>Error:</strong> {{registrationStatus.message}}
+        </div>
+    }
+
     <form [formGroup]="form" class="d-flex flex-column">
         <mat-form-field>
             <mat-label>Username</mat-label>
