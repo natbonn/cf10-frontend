@@ -47,6 +47,12 @@ export class UserService {
         )
     }
 
+    getUserByEmail(email: string) {
+        return this.http.get<IUser>(
+            `${API_URL_USER}/email/${email}`
+        )
+    }
+
     checkUserLogin(token: string) {
         const access_token = token;
         localStorage.setItem('access_token', access_token)

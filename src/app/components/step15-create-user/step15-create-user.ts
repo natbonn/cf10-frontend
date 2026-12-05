@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { 
+  AbstractControl,
   FormArray, 
   FormControl, 
   FormGroup, 
@@ -47,7 +48,9 @@ export class Step15CreateUser {
         type: new FormControl('')
       })
     ])
-  })
+  },
+  this.passConfirmValidator
+)
 
   phone = this.form.get('phone') as FormArray
 
@@ -64,6 +67,21 @@ export class Step15CreateUser {
     this.phone.removeAt(index);
   }
 
+  passConfirmValidator(control: AbstractControl): {[key: string]: boolean} | null {
+    const form = control as FormGroup
+
+    const password = form.get('password')?.value
+    const confirmPassword = form.get('confirmPassword')?.value
+
+    if (password && confirmPassword && password!=confirmPassword) {
+      form.get('confirmPassword')?.setErrors({passwordMismatch: true});
+      return {passwordMismatch: true}
+    }
+
+    return null;
+
+  }
+
   submit() {
     console.log(this.form.value);
 
@@ -78,7 +96,24 @@ export class Step15CreateUser {
           console.log("Error in create", error)
         }
       })
-  };
+  }
+
+  check_dublicate_email(){
+    const email = this.form.get('email')?.value;
+    if (email) {
+      this.userService.getUserByEmail(email)
+        .subscribe({
+          next: (response) => {
+            console.log(response);
+            this.form.get('email')?.setErrors({dublicateEmail: true})
+          },
+          error: (response) => {
+            console.log("OK EMAIL do not exist", response);
+            this.form.get('email')?.setErrors(null);
+          }
+        })
+    }
+  }
 }
 
 
